@@ -54,3 +54,17 @@
       background: white;
       color: black;
     }
+    .mode-toggle {
+position: fixed;
+top: 15px;
+right: 15px;
+font-size: 28px;
+cursor: pointer;
+padding: 10px;
+border-radius: 50%;
+transition: 0.3s;
+}
+.mode-toggle:hover {
+box-shadow: 0 0 12px #888;
+transform: scale(1.1);
+}

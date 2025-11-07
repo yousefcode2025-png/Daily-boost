@@ -5,19 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily Boost</title>
   <link rel="stylesheet" href="style.css">
-  </head>
+<!-- Icon Library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
 <body>
+<!-- Side Toggle for Dark/Light Mode -->
+<!-- Top Right Dark/Light Icon Button -->
+<div class="mode-toggle" onclick="toggleMode()">
+<i class="fas fa-moon" id="modeIcon"></i>
+</div>
 
-  <div class="container">
-    <h2>Daily Boost</h2>
-    <p id="text">Click a button to get started!</p>
 
-    <button onclick="boost()">Boost Me</button>
-    <button onclick="goal()">Give Me a Goal</button>
-    <button onclick="toggleMode()">Dark / Light Mode</button>
+<div class="container">
+<h2>Daily Boost</h2>
+<p id="text">Click a button to get started!</p>
 
-    <p style="margin-top:15px; font-size:14px; opacity:0.7;">Boosts today: <span id="count">0</span></p>
-  </div>
+
+<button onclick="boost()">⚡ Boost Me</button>
+<button onclick="goal()">🎯 Give Me a Goal</button>
+
+
+<p style="margin-top:15px; font-size:14px; opacity:0.7;">Boosts today: <span id="count">0</span></p>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

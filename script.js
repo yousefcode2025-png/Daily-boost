@@ -171,3 +171,14 @@ function increaseCount() {
 window.onload = () => {
   document.getElementById('count').innerText = localStorage.getItem('boostCount') || 0;
 };
+function toggleMode() {
+document.body.classList.toggle('dark');
+const icon = document.getElementById('modeIcon');
+if (document.body.classList.contains('dark')) {
+icon.classList.remove('fa-moon');
+icon.classList.add('fa-sun');
+} else {
+icon.classList.remove('fa-sun');
+icon.classList.add('fa-moon');
+}
+}
