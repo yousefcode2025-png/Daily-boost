@@ -3,31 +3,730 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Boost</title>
-  <link rel="stylesheet" href="style.css">
-<!-- Icon Library -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Daily Boost ⚡</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --accent: #ffe66d;
+      --bg-light: #f8f9fa;
+      --bg-dark: #0a0e27;
+      --text-light: #2d3436;
+      --text-dark: #ffffff;
+      --card-light: rgba(255, 255, 255, 0.9);
+      --card-dark: rgba(20, 25, 45, 0.85);
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-dark: rgba(0, 0, 0, 0.5);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animated background gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 230, 109, 0.15) 0%, transparent 50%);
+      animation: gradientShift 15s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(5%, -5%) rotate(120deg); }
+      66% { transform: translate(-5%, 5%) rotate(240deg); }
+    }
+
+    /* Dark mode styles */
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    body.dark::before {
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 230, 109, 0.08) 0%, transparent 50%);
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    /* Mode toggle button */
+    .mode-toggle {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      font-size: 24px;
+      cursor: pointer;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--card-light);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px var(--shadow-light);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    body.dark .mode-toggle {
+      background: var(--card-dark);
+      box-shadow: 0 8px 32px var(--shadow-dark);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .mode-toggle:hover {
+      transform: scale(1.1) rotate(180deg);
+      box-shadow: 0 12px 48px var(--shadow-light);
+    }
+
+    body.dark .mode-toggle:hover {
+      box-shadow: 0 12px 48px var(--shadow-dark);
+    }
+
+    #modeIcon {
+      transition: transform 0.5s ease;
+    }
+
+    /* Main container */
+    .container {
+      background: var(--card-light);
+      backdrop-filter: blur(20px);
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      border-radius: 30px;
+      box-shadow: 
+        0 20px 60px var(--shadow-light),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 10;
+      animation: containerFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    body.dark .container {
+      background: var(--card-dark);
+      box-shadow: 
+        0 20px 60px var(--shadow-dark),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes containerFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Title */
+    h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientFlow 3s ease infinite;
+      letter-spacing: -1px;
+    }
+
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 300;
+      opacity: 0.6;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Quote/Goal display */
+    #text {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.6;
+      margin: 30px 0;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(78, 205, 196, 0.05));
+      border-radius: 20px;
+      border: 2px solid rgba(255, 107, 107, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    body.dark #text {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.08), rgba(78, 205, 196, 0.08));
+      border-color: rgba(255, 107, 107, 0.2);
+    }
+
+    #text::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 60px;
+      font-family: Georgia, serif;
+      opacity: 0.1;
+      color: var(--primary);
+    }
+
+    #text.show {
+      animation: textReveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes textReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      flex: 1;
+      padding: 18px 25px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    #boostBtn {
+      background: linear-gradient(135deg, var(--primary), #ff8787);
+      color: white;
+    }
+
+    #boostBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+    }
+
+    #goalBtn {
+      background: linear-gradient(135deg, var(--secondary), #6ee7de);
+      color: white;
+    }
+
+    #goalBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+    }
+
+    /* Stats section */
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 2px solid rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark .stats {
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: 'Space Mono', monospace;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.6;
+    }
+
+    /* Streak indicator */
+    .streak-fire {
+      display: inline-block;
+      margin-left: 8px;
+      animation: flicker 1.5s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      pointer-events: none;
+      z-index: 1000;
+      animation: confettiFall 3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 25px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      #text {
+        font-size: 18px;
+        padding: 20px;
+        min-height: 100px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    /* Loading animation */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .loading #text {
+      animation: pulse 1s ease-in-out infinite;
+    }
+  </style>
 </head>
 <body>
-<!-- Side Toggle for Dark/Light Mode -->
-<!-- Top Right Dark/Light Icon Button -->
-<div class="mode-toggle" onclick="toggleMode()">
-<i class="fas fa-moon" id="modeIcon"></i>
-</div>
+  <!-- Mode toggle -->
+  <div class="mode-toggle" onclick="toggleMode()">
+    <i class="fas fa-moon" id="modeIcon"></i>
+  </div>
 
+  <!-- Main container -->
+  <div class="container">
+    <h2>⚡ DAILY BOOST</h2>
+    <p class="subtitle">Your Daily Motivation Hub</p>
+    
+    <div id="text">Click a button to get started!</div>
+    
+    <div class="button-group">
+      <button id="boostBtn" onclick="boost()">⚡ Boost Me</button>
+      <button id="goalBtn" onclick="goal()">🎯 Quick Goal</button>
+    </div>
+    
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="count">0</span>
+        <span class="stat-label">Boosts Today</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="streak">0<span class="streak-fire">🔥</span></span>
+        <span class="stat-label">Day Streak</span>
+      </div>
+    </div>
+  </div>
 
-<div class="container">
-<h2>Daily Boost</h2>
-<p id="text">Click a button to get started!</p>
+  <script>
+    const quotes = [
+      "Believe in yourself!",
+      "The harder you work for something, the greater you'll feel when you achieve it.",
+      "Doubt kills more dreams than failure ever will.",
+      "Discipline is choosing what you want most over what you want now.",
+      "A little progress each day adds up to big results.",
+      "Don't wish for it. Work for it.",
+      "Focus on being productive instead of busy.",
+      "Success is the sum of small efforts repeated day in and day out.",
+      "Wake up with determination. Go to bed with satisfaction.",
+      "Don't limit your challenges. Challenge your limits.",
+      "Failure is not the opposite of success; it's part of success.",
+      "You are capable of amazing things.",
+      "Believe in your infinite potential.",
+      "Dream it. Wish it. Do it.",
+      "Work hard in silence; let success make the noise.",
+      "Difficult roads often lead to beautiful destinations.",
+      "Don't be afraid to fail — be afraid not to try.",
+      "Your future is created by what you do today.",
+      "You got this.",
+      "Success starts with self-discipline.",
+      "Prove them wrong.",
+      "Great things take time.",
+      "You are your only competition.",
+      "Make today count.",
+      "Be stronger than your excuses.",
+      "Never stop learning.",
+      "A winner is a dreamer who never gives up.",
+      "Don't quit. You're already in pain — get a reward from it.",
+      "Stay positive. Work hard. Make it happen.",
+      "Your dreams don't work unless you do.",
+      "Champions work hard even when no one is watching.",
+      "Be the best version of yourself.",
+      "Nothing is impossible when you believe.",
+      "Courage is one step ahead of fear.",
+      "Success begins at the end of your comfort zone.",
+      "You don't need to see the whole staircase, just take the first step.",
+      "A goal without a plan is just a wish.",
+      "Winners never quit and quitters never win.",
+      "Do it now — sometimes later becomes never.",
+      "Your mindset determines your success.",
+      "One day or day one — you decide.",
+      "Dare to be different.",
+      "Rise above the storm and you'll find the sunshine.",
+      "Your vibe attracts your tribe.",
+      "Be brave enough to start.",
+      "Be patient. Good things take time.",
+      "Don't stop until you're proud.",
+      "Believe in the power of yet.",
+      "Doubt is the enemy of success.",
+      "Every accomplishment starts with the decision to try.",
+      "Consistency is more important than perfection.",
+      "One small positive thought can change your whole day.",
+      "The secret of getting ahead is getting started.",
+      "Turn your can'ts into cans.",
+      "Make yourself proud.",
+      "Rise. Grind. Repeat.",
+      "Everything you want is on the other side of fear.",
+      "Success is built one step at a time.",
+      "No pressure, no diamonds.",
+      "Act like the person you want to become.",
+      "Be unstoppable.",
+      "Don't fear failure — fear regret.",
+      "Your actions define your success.",
+      "Never stop believing.",
+      "Energy flows where attention goes.",
+      "Small progress is still progress.",
+      "Stay hungry. Stay focused.",
+      "Don't compare yourself to others; compare yourself to who you were yesterday.",
+      "Today is your chance to become better.",
+      "Push harder than yesterday if you want a different tomorrow.",
+      "Success comes to those who work for it.",
+      "Every step forward counts.",
+      "You were born to win.",
+      "The only way to fail is to quit.",
+      "Think big. Start small.",
+      "Never stop chasing your dreams."
+    ];
 
+    const goals = [
+      "Study for 20 minutes.",
+      "Walk for 5 minutes.",
+      "Clean your desk.",
+      "Drink a glass of water.",
+      "Read 2 pages of a book.",
+      "Review one school subject.",
+      "Rewrite your notes neatly.",
+      "Organize your backpack.",
+      "Stretch for 2 minutes.",
+      "Practice typing for 5 minutes.",
+      "Clean your phone screen.",
+      "Do 10 jumping jacks.",
+      "Take a 5-minute break.",
+      "Review yesterday's homework.",
+      "Write down 3 goals for today.",
+      "Drink another glass of water.",
+      "Deep breathe for 30 seconds.",
+      "Clean one drawer.",
+      "Delete 5 unnecessary files.",
+      "Organize your desktop icons.",
+      "Write one positive thought.",
+      "Plan tomorrow's tasks.",
+      "Do a quick stretch.",
+      "Study vocabulary for 5 minutes.",
+      "Practice math for 10 minutes.",
+      "Watch one educational video.",
+      "Review your goals.",
+      "Clean your keyboard.",
+      "Stand up and walk for 2 minutes.",
+      "Review one paragraph.",
+      "Listen to calming music for 3 minutes.",
+      "Organize a folder.",
+      "Update your to-do list.",
+      "Rewrite one messy note.",
+      "Practice handwriting.",
+      "Check your schedule.",
+      "Fix your posture.",
+      "Do 5 pushups.",
+      "Meditate for 1 minute.",
+      "Review flashcards.",
+      "Clean your workspace surface.",
+      "Plan a study break.",
+      "Organize your pens.",
+      "Sort your notebooks.",
+      "Set a 10-minute timer and focus.",
+      "Clean your phone case."
+    ];
 
-<button onclick="boost()">⚡ Boost Me</button>
-<button onclick="goal()">🎯 Give Me a Goal</button>
+    let quoteCycle = [...quotes];
+    let goalCycle = [...goals];
 
+    function getNextQuote() {
+      if (quoteCycle.length === 0) quoteCycle = [...quotes];
+      const index = Math.floor(Math.random() * quoteCycle.length);
+      return quoteCycle.splice(index, 1)[0];
+    }
 
-<p style="margin-top:15px; font-size:14px; opacity:0.7;">Boosts today: <span id="count">0</span></p>
-</div>
-<script src="script.js"></script>
+    function getNextGoal() {
+      if (goalCycle.length === 0) goalCycle = [...goals];
+      const index = Math.floor(Math.random() * goalCycle.length);
+      return goalCycle.splice(index, 1)[0];
+    }
+
+    function updateText(text) {
+      const textEl = document.getElementById('text');
+      textEl.classList.remove('show');
+      
+      setTimeout(() => {
+        textEl.innerText = text;
+        textEl.classList.add('show');
+      }, 100);
+    }
+
+    function boost() {
+      const q = getNextQuote();
+      updateText(q);
+      increaseCount();
+      createConfetti();
+      createParticles();
+    }
+
+    function goal() {
+      const g = getNextGoal();
+      updateText(g);
+      createParticles();
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('dark');
+      const icon = document.getElementById('modeIcon');
+      if (document.body.classList.contains('dark')) {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        localStorage.setItem('darkMode', 'true');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+        localStorage.setItem('darkMode', 'false');
+      }
+    }
+
+    function increaseCount() {
+      let c = parseInt(localStorage.getItem('boostCount')) || 0;
+      c++;
+      localStorage.setItem('boostCount', c);
+      animateNumber('count', c);
+      updateStreak();
+    }
+
+    function animateNumber(elementId, target) {
+      const el = document.getElementById(elementId);
+      const current = parseInt(el.innerText) || 0;
+      const increment = target > current ? 1 : -1;
+      const duration = 300;
+      const steps = Math.abs(target - current);
+      const stepTime = duration / steps;
+
+      let currentValue = current;
+      const timer = setInterval(() => {
+        currentValue += increment;
+        el.innerText = currentValue;
+        if (currentValue === target) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    function updateStreak() {
+      const today = new Date().toDateString();
+      const lastVisit = localStorage.getItem('lastVisit');
+      let streak = parseInt(localStorage.getItem('streak')) || 0;
+
+      if (lastVisit !== today) {
+        const lastDate = new Date(lastVisit);
+        const todayDate = new Date(today);
+        const diffDays = Math.floor((todayDate - lastDate) / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) {
+          streak++;
+        } else if (diffDays > 1) {
+          streak = 1;
+        }
+
+        localStorage.setItem('streak', streak);
+        localStorage.setItem('lastVisit', today);
+      }
+
+      document.getElementById('streak').innerHTML = streak + '<span class="streak-fire">🔥</span>';
+    }
+
+    function createConfetti() {
+      const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181'];
+      
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDelay = Math.random() * 0.3 + 's';
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+      }
+    }
+
+    function createParticles() {
+      const particles = 20;
+      for (let i = 0; i < particles; i++) {
+        setTimeout(() => {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.left = '50%';
+          particle.style.top = '50%';
+          particle.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+          document.body.appendChild(particle);
+
+          const angle = (Math.PI * 2 * i) / particles;
+          const velocity = 100 + Math.random() * 100;
+          const tx = Math.cos(angle) * velocity;
+          const ty = Math.sin(angle) * velocity;
+
+          particle.animate([
+            { transform: 'translate(0, 0)', opacity: 1 },
+            { transform: `translate(${tx}px, ${ty}px)`, opacity: 0 }
+          ], {
+            duration: 1000,
+            easing: 'cubic-bezier(0, .9, .57, 1)'
+          });
+
+          setTimeout(() => particle.remove(), 1000);
+        }, i * 10);
+      }
+    }
+
+    // Initialize on load
+    window.onload = () => {
+      const count = localStorage.getItem('boostCount') || 0;
+      document.getElementById('count').innerText = count;
+      updateStreak();
+
+      // Restore dark mode preference
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark');
+        document.getElementById('modeIcon').classList.remove('fa-moon');
+        document.getElementById('modeIcon').classList.add('fa-sun');
+      }
+    };
+  </script>
 </body>
 </html>
